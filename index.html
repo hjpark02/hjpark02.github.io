@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyunjun Park</title>
+  <meta name="description" content="Hyunjun Park — M.S. student at KAIST School of Computing. Generative models, motion understanding, medical image analysis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #1f2328; --muted: #656d76; --line: #e5e7eb;
+      --accent: #1a5fb4; --bg: #ffffff; --chip: #f3f5f8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+      font-size: 17px; line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .inner {
+      max-width: 900px; margin: 0 auto; padding: 12px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    nav .brand { font-weight: 700; color: var(--text); font-size: 18px; }
+    nav .links { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav .links a { color: var(--muted); font-size: 15px; }
+    nav .links a:hover { color: var(--accent); text-decoration: none; }
+
+    main { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    /* about */
+    .profile { display: flex; gap: 40px; align-items: flex-start; }
+    .photo {
+      width: 180px; height: 180px; flex-shrink: 0; border-radius: 50%;
+      object-fit: cover; background: var(--chip);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 52px; font-weight: 700; color: var(--muted);
+    }
+    .profile h1 { margin: 0; font-size: 34px; line-height: 1.2; }
+    .role { color: var(--muted); margin: 4px 0 16px; }
+    .profile p { margin: 0 0 12px; }
+    .socials { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .socials a {
+      background: var(--chip); border-radius: 999px;
+      padding: 4px 14px; font-size: 14px; font-weight: 600; color: var(--text);
+    }
+    .socials a:hover { color: var(--accent); text-decoration: none; }
+    .interests { display: flex; flex-wrap: wrap; gap: 6px; }
+    .interests span { background: var(--chip); border-radius: 6px; padding: 1px 10px; font-size: 14px; }
+
+    /* sections */
+    section { margin-top: 48px; scroll-margin-top: 70px; }
+    h2 { font-size: 23px; margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 17px; margin: 22px 0 6px; }
+
+    ul.news { list-style: none; padding: 0; margin: 0; }
+    ul.news li { display: flex; gap: 18px; padding: 3px 0; }
+    ul.news .date { color: var(--muted); min-width: 76px; flex-shrink: 0; }
+
+    /* publications */
+    .pub { display: flex; gap: 24px; padding: 16px 0; }
+    .pub + .pub { border-top: 1px dashed var(--line); }
+    .thumb {
+      width: 260px; height: 110px; flex-shrink: 0; border-radius: 8px;
+      background: var(--chip); object-fit: cover; border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: var(--muted); font-size: 14px; font-weight: 600; padding: 8px;
+    }
+    img.thumb { height: auto; padding: 4px; background: #fff; object-fit: contain; cursor: zoom-in; }
+    .pub .title { font-weight: 600; }
+    .edu + .edu { margin-top: 10px; }
+    .honor { color: #8a5a00; }
+    .pub .authors { margin: 2px 0; }
+    .pub .venue { color: var(--muted); font-style: italic; }
+    .tag {
+      font-style: normal; font-size: 12px; font-weight: 700;
+      background: #e8f1ff; color: #1a5fb4; border-radius: 4px; padding: 1px 7px; margin-left: 6px;
+    }
+    .tag.gold { background: #fff4d6; color: #8a5a00; }
+    .tag.review { background: #f1f1f1; color: #656d76; }
+    .pub .btns { margin-top: 4px; font-size: 15px; }
+    .pub .btns a { margin-right: 10px; }
+    .small { font-size: 14px; color: var(--muted); }
+
+    /* list entries */
+    .entry { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+    .entry .when { color: var(--muted); white-space: nowrap; font-size: 15px; }
+    .entry .detail { font-size: 15px; color: var(--muted); }
+
+    footer {
+      max-width: 900px; margin: 0 auto; padding: 20px 24px 40px;
+      color: var(--muted); font-size: 14px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between;
+    }
+
+    @media (max-width: 680px) {
+      .profile { flex-direction: column; align-items: center; text-align: center; }
+      .socials, .interests { justify-content: center; }
+      .pub { flex-direction: column; }
+      .thumb { width: 100%; height: 140px; }
+      img.thumb { height: auto; }
+      .entry { flex-direction: column; gap: 0; }
+      nav .links { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="inner">
+    <a class="brand" href="#">Hyunjun Park</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#publications">Publications</a>
+      <a href="#awards">Awards</a>
+      <a href="#activities">Activities</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" style="margin-top:0">
+    <div class="profile">
+      <img class="photo" src="photo/personal_photo.jpg" alt="Hyunjun Park" style="object-position: 50% 18%"
+           onerror="this.outerHTML='<div class=&quot;photo&quot;>HP</div>'">
+      <div>
+        <h1>Hyunjun Park</h1>
+        <div class="role">M.S. Student, School of Computing, KAIST</div>
+
+        <p>Hello! 👋</p>
+        <p>
+          I'm an M.S. student in the School of Computing at <a href="https://www.kaist.ac.kr">KAIST</a>,
+          advised by <a href="https://cgv.kaist.ac.kr/members/professor">Prof. Jinah Park</a>.
+          Before that, I received my B.S. in Military Digital Convergence from Ajou University.
+        </p>
+        <p>
+          My research centers on generative models for 3D and 4D data, from motion representations
+          for video generation to controllable 3D medical image synthesis.
+        </p>
+        <div class="interests">
+          <span>Generative Models</span>
+          <span>Motion Understanding</span>
+          <span>Vision Language Action Models</span>
+          <span>Medical Image Analysis</span>
+        </div>
+        <p style="margin-top:14px">
+          💡 I'm open to collaborations. Feel free to reach out via
+          <a href="mailto:bolkv1101@kaist.ac.kr">email</a>!
+        </p>
+
+        <div class="socials">
+          <a href="mailto:bolkv1101@kaist.ac.kr">Email</a>
+          <a href="Hyunjun_CV.pdf">CV</a>
+          <!-- 아래 링크는 주소를 채운 뒤 앞뒤 주석 기호를 지우면 나타납니다 -->
+          <!-- <a href="https://scholar.google.com/citations?user=XXXX">Scholar</a> -->
+          <!-- <a href="https://github.com/XXXX">GitHub</a> -->
+          <!-- <a href="https://www.linkedin.com/in/XXXX">LinkedIn</a> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEWS ===================== -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">2026</span><span><b>MeshCtrl</b> has been accepted to <b>AAAI 2027</b>!</span></li>
+      <li><span class="date">2026</span><span>Won 4 awards at the <b>VLM3D Challenge, MICCAI 2026</b>:
+        <b>1st place</b> in CT Volume Generation, <b>2nd place</b> in MR Volume Generation,
+        and <b>3rd place</b> in both CT Abnormality Classification and CT Report Generation 🏆</span></li>
+      <li><span class="date">2026</span><span>Received the <b>Outstanding Teaching Assistant Award</b> at KAIST.</span></li>
+      <li><span class="date">Mar 2026</span><span>Started my M.S. at KAIST School of Computing.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===================== EDUCATION ===================== -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="entry">
+        <div>
+          <b>Korea Advanced Institute of Science and Technology (KAIST)</b>
+          <div>M.S. in School of Computing</div>
+          <div class="detail">Advisor: <a href="https://cgv.kaist.ac.kr/members/professor">Prof. Jinah Park</a> · GPA 4.20 / 4.30</div>
+        </div>
+        <div class="when">Mar. 2026 – Feb. 2028 (Expected)</div>
+      </div>
+    </div>
+    <div class="edu">
+      <div class="entry">
+        <div>
+          <b>Ajou University</b>
+          <div>B.S. in Military Digital Convergence</div>
+          <div class="detail"><b class="honor">Summa Cum Laude</b> · GPA 4.34 / 4.50</div>
+        </div>
+        <div class="when">Mar. 2022 – Feb. 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <p class="small">* Equal contribution. Full list is available in my <a href="Hyunjun_CV.pdf">CV</a>.</p>
+
+    <!-- 썸네일 바꾸는 법: images/meshctrl.png 를 넣고
+         <div class="thumb">MeshCtrl</div>  →  <img class="thumb" src="images/meshctrl.png" alt="MeshCtrl"> -->
+    <div class="pub">
+      <img class="thumb" src="images/MeshCtrl.png" alt="MeshCtrl overview">
+      <div>
+        <div class="title">MeshCtrl: A Mesh-conditioned Control for 3D Medical Image Diffusion Models</div>
+        <div class="authors">Suhyun Ahn*, <b>Hyunjun Park*</b>, Wonjung Park*, Woojin Na, Jinah Park</div>
+        <div class="venue">AAAI 2027</div>
+        <!-- <div class="btns"><a href="#">[Paper]</a><a href="#">[Code]</a><a href="#">[Project]</a></div> -->
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="thumb" src="images/UniMotion4D.png" alt="UniMotion4D results">
+      <div>
+        <div class="title">UniMotion4D: Unifying 3D Geometry and Part Semantics into a 4D Motion Representation for Video Generation</div>
+        <div class="authors"><b>Hyunjun Park</b>, Suhyun Ahn, Wonjung Park, Jinah Park</div>
+        <div class="venue">Under review</div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb">ChronoFlow</div>
+      <div>
+        <div class="title">ChronoFlow: Chronological-Age Flows on Frozen Pretrained Latents for Full-Resolution Longitudinal Brain MRI Prediction</div>
+        <div class="authors">Suhyun Ahn, Wonjung Park, Woojin Na, <b>Hyunjun Park</b>, Jinah Park</div>
+        <div class="venue">Under review</div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb">Video VAEs for<br>3D CT Generation</div>
+      <div>
+        <div class="title">General-Purpose Video VAEs as Efficient Alternatives to Medical-Specific VAEs for Report-Conditioned 3D CT Generation</div>
+        <div class="authors">Woojin Na, Suhyun Ahn, <b>Hyunjun Park</b>, Jinah Park</div>
+        <div class="venue">ISBI 2027 <span class="tag review">Under review</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AWARDS ===================== -->
+  <section id="awards">
+    <h2>Awards &amp; Honors</h2>
+    <div class="entry">
+      <div><b>VLM3D Challenge at MICCAI 2026</b> (with Woojin Na, equal contribution)
+        <div class="detail">
+          CT Volume Generation <span class="tag gold">1st</span> ·
+          MR Volume Generation <span class="tag">2nd</span> ·
+          CT Abnormality Classification <span class="tag">3rd</span> ·
+          CT Report Generation <span class="tag">3rd</span>
+        </div>
+      </div>
+      <div class="when">2026</div>
+    </div>
+    <div class="entry"><div><b>Outstanding Teaching Assistant Award</b>, KAIST</div><div class="when">Spring 2026</div></div>
+    <div class="entry"><div><b>Dean's List &amp; Scholarship</b> (Academic Excellence), Ajou University</div><div class="when">Fall 2022 – Spring 2025</div></div>
+    <div class="entry"><div><b>Grand Prize</b>, 2024 GALA – AI-Powered Service Ideas &amp; ChatGPT Use Cases, FastCampus</div><div class="when">Jan. 2025</div></div>
+    <div class="entry"><div><b>Leadership Scholarship</b> (Department Vice President), Ajou University</div><div class="when">Spring – Fall 2024</div></div>
+  </section>
+
+  <!-- ===================== ACTIVITIES ===================== -->
+  <section id="activities">
+    <h2>Activities</h2>
+
+    <h3>Teaching Assistant</h3>
+    <div class="entry"><div><b>KAIST</b> · Introduction to Computer Graphics</div><div class="when">Spring 2026</div></div>
+    <div class="entry"><div><b>Ajou University</b> · Computer Programming and Practice</div><div class="when">Fall 2024, Fall 2025</div></div>
+    <div class="entry"><div><b>Ajou University</b> · Object-Oriented Programming</div><div class="when">Spring 2025</div></div>
+    <div class="entry"><div><b>Ajou University</b> · Operating Systems</div><div class="when">Fall 2025</div></div>
+
+    <h3>Industry Experience</h3>
+    <div class="entry"><div><b>CRYPTOLAB</b> · System Software Team Intern</div><div class="when">Jan. – Feb. 2025</div></div>
+
+    <h3>Patent</h3>
+    <div class="entry">
+      <div><b>Prompt-Based Detection Cloud Infrastructure Entitlement Management Solution Utilizing Generative AI</b>
+        <div class="detail">Korean Patent Application No. 10-2025-0033309 · Registration No. 10-2872245</div>
+      </div>
+      <div class="when">Oct. 2025</div>
+    </div>
+
+    <h3>Professional Training</h3>
+    <div class="entry"><div><b>Best of the Best (BoB), 13th Cohort</b> · Security Product Development Track</div><div class="when"></div></div>
+  </section>
+</main>
+
+<div id="lightbox" onclick="this.style.display='none'"
+     style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); z-index:100;
+            align-items:center; justify-content:center; padding:24px; cursor:zoom-out">
+  <img style="max-width:100%; max-height:100%; background:#fff; border-radius:6px">
+</div>
+<script>
+  document.querySelectorAll('img.thumb').forEach(function (t) {
+    t.addEventListener('click', function () {
+      var lb = document.getElementById('lightbox');
+      lb.querySelector('img').src = t.src;
+      lb.style.display = 'flex';
+    });
+  });
+</script>
+
+<footer>
+  <span>© 2026 Hyunjun Park</span>
+  <a href="#">Back to top ↑</a>
+</footer>
+</body>
+</html>
