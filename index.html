@@ -94,8 +94,15 @@
     }
     .tag.gold { background: #fff4d6; color: #8a5a00; }
     .tag.review { background: #f1f1f1; color: #656d76; }
-    .pub .btns { margin-top: 4px; font-size: 15px; }
-    .pub .btns a { margin-right: 10px; }
+    .pub .venue { display: inline-block; margin-right: 12px; }
+    .pub .btns { display: inline-flex; gap: 6px; flex-wrap: wrap; vertical-align: 1px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      border: 1px solid var(--line); border-radius: 6px;
+      padding: 1px 10px; font-size: 13px; font-weight: 600; color: var(--text); background: #fff;
+    }
+    a.btn[href]:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn.off { color: #b0b6bd; background: #fafafa; cursor: default; }
     .small { font-size: 14px; color: var(--muted); }
 
     /* list entries */
@@ -231,7 +238,11 @@
         <div class="title">MeshCtrl: A Mesh-conditioned Control for 3D Medical Image Diffusion Models</div>
         <div class="authors">Suhyun Ahn*, <b>Hyunjun Park*</b>, Wonjung Park*, Woojin Na, Jinah Park</div>
         <div class="venue">AAAI 2027</div>
-        <!-- <div class="btns"><a href="#">[Paper]</a><a href="#">[Code]</a><a href="#">[Project]</a></div> -->
+        <div class="btns">
+          <!-- 링크가 생기면: <a class="btn" href="주소">Paper</a> 로 바꾸세요 -->
+          <a class="btn off" title="Coming soon">Paper</a>
+          <a class="btn off" title="Coming soon">Code</a>
+        </div>
       </div>
     </div>
 
@@ -241,6 +252,11 @@
         <div class="title">UniMotion4D: Unifying 3D Geometry and Part Semantics into a 4D Motion Representation for Video Generation</div>
         <div class="authors"><b>Hyunjun Park</b>, Suhyun Ahn, Wonjung Park, Jinah Park</div>
         <div class="venue">Under review</div>
+        <div class="btns">
+          <!-- 링크가 생기면: <a class="btn" href="주소">Paper</a> 로 바꾸세요 -->
+          <a class="btn off" title="Coming soon">Paper</a>
+          <a class="btn off" title="Coming soon">Code</a>
+        </div>
       </div>
     </div>
 
@@ -250,6 +266,11 @@
         <div class="title">ChronoFlow: Chronological-Age Flows on Frozen Pretrained Latents for Full-Resolution Longitudinal Brain MRI Prediction</div>
         <div class="authors">Suhyun Ahn, Wonjung Park, Woojin Na, <b>Hyunjun Park</b>, Jinah Park</div>
         <div class="venue">Under review</div>
+        <div class="btns">
+          <!-- 링크가 생기면: <a class="btn" href="주소">Paper</a> 로 바꾸세요 -->
+          <a class="btn off" title="Coming soon">Paper</a>
+          <a class="btn off" title="Coming soon">Code</a>
+        </div>
       </div>
     </div>
 
@@ -259,6 +280,11 @@
         <div class="title">General-Purpose Video VAEs as Efficient Alternatives to Medical-Specific VAEs for Report-Conditioned 3D CT Generation</div>
         <div class="authors">Woojin Na, Suhyun Ahn, <b>Hyunjun Park</b>, Jinah Park</div>
         <div class="venue">Under review</div>
+        <div class="btns">
+          <!-- 링크가 생기면: <a class="btn" href="주소">Paper</a> 로 바꾸세요 -->
+          <a class="btn off" title="Coming soon">Paper</a>
+          <a class="btn off" title="Coming soon">Code</a>
+        </div>
       </div>
     </div>
   </section>
